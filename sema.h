@@ -71,6 +71,6 @@ typedef struct {
 	ast_node *ast;
 } sema;
 
-sema *sema_init(parser *p, arena *a);
+void sema_init(parser *p, arena *a);
 
 #endif

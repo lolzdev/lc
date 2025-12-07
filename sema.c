@@ -778,7 +778,7 @@ static void analyze_unit(sema *s, ast_node *node)
 	}
 }
 
-sema *sema_init(parser *p, arena *a)
+void sema_init(parser *p, arena *a)
 {
 	sema *s = arena_alloc(a, sizeof(sema));
 	s->allocator = a;
@@ -814,6 +814,4 @@ sema *sema_init(parser *p, arena *a)
 	const_float->data.flt = 0;
 
 	analyze_unit(s, s->ast);
-
-	return s;
 }

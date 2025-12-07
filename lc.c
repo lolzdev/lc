@@ -231,8 +231,7 @@ int main(void)
 	lexer *l = lexer_init(src, size, &a);
 	parser *p = parser_init(l, &a);
 	//print_ast(p->ast, 0);
-	sema *s = sema_init(p, &a);
-	//(void) s;
+	sema_init(p, &a);
 
 	ir_build(p->ast);
 
