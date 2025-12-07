@@ -27,6 +27,7 @@ typedef enum {
 
 	OC_CONST_INT,
 	OC_CONST_FLOAT,
+	OC_VOID,
 
 	OC_FRAME_PTR,
 	OC_ADDR,
@@ -55,6 +56,7 @@ typedef struct _ir_node {
 		i64 const_int;
 		f64 const_float;
 		symbol_table **symbol_tables;
+		char *start_name;
 	} data;
 } ir_node;
 
