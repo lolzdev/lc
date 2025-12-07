@@ -112,10 +112,12 @@ static usize align_forward(usize ptr, usize align) {
 
 arena arena_init(usize size)
 {
+	void *memory = malloc(size);
+	memset(memory, 0x0, size);
 	return (arena){
 		.capacity = size,
 		.position = 0,
-		.memory = malloc(size),
+		.memory = memory,
 	};
 }
 

@@ -19,6 +19,7 @@ typedef enum {
 	OP_BXOR, // ^
 
 	OP_ASSIGN, // =
+	OP_ASSIGN_PTR, // <-
 	OP_RSHIFT_EQ, // >>=
 	OP_LSHIFT_EQ, // <<=
 	OP_PLUS_EQ, // +=
@@ -126,6 +127,7 @@ typedef struct _ast_node {
 	node_type type;
 	source_pos position;
 	struct _type *expr_type;
+	bool address_taken; // used in IR generation.
 	union {
 		struct {
 			struct _ast_node *type;
@@ -200,6 +202,12 @@ typedef struct _ast_node {
 			struct _ast_node *body;
 			u8 flags;
 		} whle; // while
+		struct {
+			struct _ast_node *condition;
+			struct _ast_node *body;
+			struct _ast_node *otherwise;
+			u8 flags;
+		} if_stmt; // while
 		struct {
 			struct _ast_node **statements;
 			usize stmt_len;

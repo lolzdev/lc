@@ -63,7 +63,7 @@ typedef struct {
 
 typedef struct _scope {
 	struct _scope *parent;
-	struct { char *key; type *value; } *defs;
+	struct { char *key; ast_node *value; } *defs;
 } scope;
 
 typedef struct {

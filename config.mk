@@ -15,7 +15,7 @@ INCS = -I.
 LIBS =
 # flags
 CPPFLAGS = -DVERSION=\"${VERSION}\" 
-CFLAGS  := -std=c99 -pedantic -Wall -O0 ${INCS} ${CPPFLAGS} 
+CFLAGS  := -std=c23 -pedantic -Wall -O0 ${INCS} ${CPPFLAGS} 
 CFLAGS  := ${CFLAGS} -g
 LDFLAGS  = ${LIBS}
 

@@ -133,9 +133,6 @@ static bool parse_special(lexer *l)
 		} else if (l->source[l->index+1] == '-') {
 			add_token(l, TOKEN_MINUS_MINUS, 2);
 			l->index += 2;
-		} else if (l->source[l->index+1] == '>') {
-			add_token(l, TOKEN_ARROW, 2);
-			l->index += 2;
 		} else {
 			add_token(l, TOKEN_MINUS, 1);
 			l->index += 1;
@@ -230,6 +227,9 @@ static bool parse_special(lexer *l)
 	case '<':
 		if (l->source[l->index+1] == '=') {
 			add_token(l, TOKEN_LESS_EQ, 2);
+			l->index += 2;
+		} else if (l->source[l->index+1] == '-') {
+			add_token(l, TOKEN_ARROW, 2);
 			l->index += 2;
 		} else if (l->source[l->index+1] == '<') {
 			if (l->source[l->index+2] == '=') {
