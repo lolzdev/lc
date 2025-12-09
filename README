@@ -1,24 +1,44 @@
-lc - L compiler
-============================
-lc is a L compiler. It can compile L code.
+# lc - L compiler
+`lc` is the L compiler written in `c99`. This compiler is for compiling L code.
 
-
-Requirements
-------------
+---
+## Requirements
 In order to build lc you need... a computer
 
+---
+## Installation
+Edit config.mk to match your local setup 
+> lc is installed intothe /usr/local namespace by default.
 
-Installation
-------------
-Edit config.mk to match your local setup (lc is installed into
-the /usr/local namespace by default).
+Afterwards enter the following command to build and install lc  
+(As root if necessary) :
+```bash
+make clean install
+```
+---
 
-Afterwards enter the following command to build and install lc (if
-necessary as root):
+## Usage
+```bash
+lc  <filename.l>
+```
+---
+## L code
+Example of L code :
+```l
+import std;
 
-    make clean install
+i32 main()
+{
+	u32 x = 4;
+	loop {
+		u32 b = 3;
+	} 
+	x == 3;
 
+	loop (0.., test) |k, i| {
 
-Usage
------------
-lc file
+	}
+	u32 b = 3;
+
+}
+```
